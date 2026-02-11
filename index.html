@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jardhitahol i Føroyum</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Jardhitahol i Føroyum</h1>
+        <p>
+          Grafiskt yvirlit yvir jardhitahol i Føroyum, bygt a almennum
+          skrasetingum hja Umhvorvisstovuni.
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Stodul yvir data</h2>
+          <span id="statusPill" class="pill pill-loading">Innlesur...</span>
+        </div>
+        <p id="statusText">Heintar data fra API...</p>
+      </section>
+
+      <section class="stats-grid" id="statsGrid">
+        <article class="card stat">
+          <h3>Midal dypd (m)</h3>
+          <p id="avgDepth">-</p>
+        </article>
+        <article class="card stat">
+          <h3>Mesta dypd (m)</h3>
+          <p id="maxDepth">-</p>
+        </article>
+        <article class="card stat">
+          <h3>Tal av stodum</h3>
+          <p id="siteCount">-</p>
+        </article>
+        <article class="card stat">
+          <h3>Tal av holum tilsamans</h3>
+          <p id="holeCount">-</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Kort</h2>
+        <div id="map" role="img" aria-label="Kort yvir jardhitahol"></div>
+      </section>
+
+      <section class="card">
+        <h2>Dypdar-bolkar</h2>
+        <canvas id="depthChart" aria-label="Dypdar histogram" role="img"></canvas>
+      </section>
+
+      <section class="card">
+        <h2>Smalutir</h2>
+        <p id="tableInfo" class="table-info">Vísir 0 av 0 røðum.</p>
+        <div class="table-wrap">
+          <table id="drillTable">
+            <thead>
+              <tr>
+                <th class="filterable" data-filter-key="address">
+                  <div class="header-tools">
+                    <button type="button" class="header-sort-trigger" data-sort-key="address">↕</button>
+                    <button type="button" class="header-filter-trigger">Navn ▾</button>
+                  </div>
+                  <div class="header-filter-menu"></div>
+                </th>
+                <th class="filterable" data-filter-key="city">
+                  <div class="header-tools">
+                    <button type="button" class="header-sort-trigger" data-sort-key="city">↕</button>
+                    <button type="button" class="header-filter-trigger">Bygd/Býur ▾</button>
+                  </div>
+                  <div class="header-filter-menu"></div>
+                </th>
+                <th class="filterable" data-filter-key="depth">
+                  <div class="header-tools">
+                    <button type="button" class="header-sort-trigger" data-sort-key="depth">↕</button>
+                    <button type="button" class="header-filter-trigger">Dypd ▾</button>
+                  </div>
+                  <div class="header-filter-menu"></div>
+                </th>
+                <th class="filterable" data-filter-key="activeDepth">
+                  <div class="header-tools">
+                    <button type="button" class="header-sort-trigger" data-sort-key="activeDepth">↕</button>
+                    <button type="button" class="header-filter-trigger">Aktiv dypd ▾</button>
+                  </div>
+                  <div class="header-filter-menu"></div>
+                </th>
+                <th class="filterable" data-filter-key="waterAmount">
+                  <div class="header-tools">
+                    <button type="button" class="header-sort-trigger" data-sort-key="waterAmount">↕</button>
+                    <button type="button" class="header-filter-trigger">Vatnmongd ▾</button>
+                  </div>
+                  <div class="header-filter-menu"></div>
+                </th>
+                <th class="filterable" data-filter-key="drillDate">
+                  <div class="header-tools">
+                    <button type="button" class="header-sort-trigger" data-sort-key="drillDate">↕</button>
+                    <button type="button" class="header-filter-trigger">Borid ▾</button>
+                  </div>
+                  <div class="header-filter-menu"></div>
+                </th>
+                <th class="filterable" data-filter-key="holeCount">
+                  <div class="header-tools">
+                    <button type="button" class="header-sort-trigger" data-sort-key="holeCount">↕</button>
+                    <button type="button" class="header-filter-trigger">Hol ▾</button>
+                  </div>
+                  <div class="header-filter-menu"></div>
+                </th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
